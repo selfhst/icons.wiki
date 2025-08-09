@@ -41,15 +41,17 @@ services:
       - 4050:4050
     environment:
       PORT: 4050
-      # Set to 'local' if icon files are hosted locally (requires volume mount) or 'remote' to use jsDelivr CDN
+      # Set to 'remote' to use remote assets from this repo
+      # Set to 'local' to use local icon files (requires volume mount)
       ICON_SOURCE: remote
-      # If icon source is set to local, a folder with this name should exist in the volume mount
+      # This variable determines which icon format to use when a custom color is not specified
       # By default, this is set to 'webp' as not all icons have SVG versions
       STANDARD_ICON_FORMAT: webp
-    # Required if ICON_SOURCE is set to 'local'
-    # Must point to folder containing local folder of selfh.st/icon files
-    volumes:
-      - /local/path/to/icons:/app/icons:ro
+    # Volumes are only required if ICON_SOURCE is set to 'local'
+    #volumes:
+    #  - /local/path/to/icons/svg:/app/icons/svg:ro  # Always required if ICON_SOURCE is 'local'
+    #  - /local/path/to/icons/png:/app/icons/png:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'png'
+    #  - /local/path/to/icons/webp:/app/icons/webp:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'webp'
 ```
 
 ## Environment Variables
