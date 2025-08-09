@@ -1,5 +1,3 @@
-# Introduction
-
 The documentation covered on this page outlines the process for deploying a container to reference and colorize icons via HEX color codes. 
 
 **Note**: _The documentation below is only available for v2.0.0 and later._
