@@ -58,9 +58,9 @@ services:
 
 | Variable | Default |Description |
 | :---- | :----: |:---- |
-| PORT | `4050` | Internal port for communicating with the container |
-| ICON_SOURCE | `remote` | `remote` or `local`|
-| STANDARD_ICON_FORMAT | `webp` | Icon format used when color code not present in URL (`svg`, `png`, `webp`) |
+| `PORT` | `4050` | Internal port for communicating with the container |
+| `ICON_SOURCE` | `remote` | `remote` or `local`|
+| `STANDARD_ICON_FORMAT` | `webp` | Icon format used when color code not present in URL (`svg`, `png`, `webp`) |
 
 ## Reverse Proxy
 
