@@ -7,7 +7,7 @@ The documentation covered on this page outlines the process for deploying a cont
 | Name | Tag |
 | :---- | :---- | 
 | Latest | `latest` |
-| Release | `2.0.0`, `2.0`, `2` |
+| Release | `2.1.0`, `2.1`, `2` |
 
 ## Supported Architectures
 
@@ -49,9 +49,10 @@ services:
       STANDARD_ICON_FORMAT: webp
     # Volumes are only required if ICON_SOURCE is set to 'local'
     #volumes:
-    #  - /local/path/to/icons/svg:/app/icons/svg:ro  # Always required if ICON_SOURCE is 'local'
-    #  - /local/path/to/icons/png:/app/icons/png:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'png'
-    #  - /local/path/to/icons/webp:/app/icons/webp:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'webp'
+    #  - /local/path/to/selfhst/icons/svg:/app/icons/svg:ro  # Always required if ICON_SOURCE is 'local'
+    #  - /local/path/to/selfhst/icons/png:/app/icons/png:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'png'
+    #  - /local/path/to/selfhst/icons/webp:/app/icons/webp:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'webp'
+    #  - /local/path/to/custom/icons:/app/icons/custom:ro  # Optional mount for custom local icons
 ```
 
 ## Environment Variables
@@ -76,9 +77,8 @@ The process to proxy the container and icons is straightforward. A sample Caddyf
 
 After deployment (docker compose up), icons be referenced with the following URL conventions:
 
-| Icon | Link | 
-| :---- | :---- |
-| Standard | `https://example.com/bookstack` |
-| Custom Color | `https://example.com/bookstack/8803fc` |
-
-Note the URL does not accept the '#' portion of HEX color codes.
+| Icon | Link | Comments |
+| :---- | :---- | :---- |
+| Standard | `https://example.com/bookstack` | Server will automatically select file format based on variables |
+| Custom Color | `https://example.com/bookstack/8803fc` | Do **not** include the '#' portion of the HEX color code |
+| Custom Icon | `https://example.com/custom/bookstack.png` | File format must be specified for custom icons |
