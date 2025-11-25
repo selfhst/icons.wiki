@@ -7,7 +7,7 @@ The documentation covered on this page outlines the process for deploying a cont
 | Name | Tag |
 | :---- | :---- | 
 | Latest | `latest` |
-| Release | `2.1.0`, `2.1`, `2` |
+| Release | `2.2.0`, `2.2`, `2` |
 
 ## Supported Architectures
 
