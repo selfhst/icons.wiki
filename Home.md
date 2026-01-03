@@ -7,7 +7,7 @@ The documentation covered on this page outlines the process for deploying a cont
 | Name | Tag |
 | :---- | :---- | 
 | Latest | `latest` |
-| Release | `2.2.0`, `2.2`, `2` |
+| Release | `3.0.0`, `3.0`, `3` |
 
 ## Supported Architectures
 
@@ -47,12 +47,15 @@ services:
       # This variable determines which icon format to use when a custom color is not specified
       # By default, this is set to 'webp' as not all icons have SVG versions
       STANDARD_ICON_FORMAT: webp
+
     # Volumes are only required if ICON_SOURCE is set to 'local'
     #volumes:
-    #  - /local/path/to/selfhst/icons/svg:/app/icons/svg:ro  # Always required if ICON_SOURCE is 'local'
-    #  - /local/path/to/selfhst/icons/png:/app/icons/png:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'png'
-    #  - /local/path/to/selfhst/icons/webp:/app/icons/webp:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'webp'
-    #  - /local/path/to/custom/icons:/app/icons/custom:ro  # Optional mount for custom local icons
+    #  - /local/path/to/svg:/app/icons/svg:ro  # Always required if ICON_SOURCE is 'local'
+    #  - /local/path/to/png:/app/icons/png:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'png'
+    #  - /local/path/to/webp:/app/icons/webp:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'webp'
+    #  - /local/path/to/avif:/app/icons/avif:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'avif'
+    #  - /local/path/to/ico:/app/icons/ico:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'ico'
+    #  - /local/path/to/custom:/app/icons/custom:ro  # Optional mount for custom local icons
 ```
 
 ## Environment Variables
@@ -61,7 +64,7 @@ services:
 | :---- | :----: |:---- |
 | `PORT` | `4050` | Internal port for communicating with the container |
 | `ICON_SOURCE` | `remote` | Set `local` to leverage local icon files |
-| `STANDARD_ICON_FORMAT` | `webp` | Icon format used when a color code is not specified (`svg`, `png`, `webp`) |
+| `STANDARD_ICON_FORMAT` | `webp` | Default format when a color code is not specified (`svg`, `png`, `webp`, `avif`, `ico`) |
 
 ## Reverse Proxy
 
@@ -69,13 +72,15 @@ While out of the scope of this guide, many applications will require users to le
 
 The process to proxy the container and icons is straightforward. A sample Caddyfile configuration has been provided for reference:
 
-`icons.selfh.st {
-    reverse_proxy selfhst-icons:4050
-}`
+```
+icons.selfh.st {
+    reverse_proxy selfhst-icons:4050  
+}
+```
 
 ## Building Links
 
-After deployment (docker compose up), icons be referenced with the following URL conventions:
+After deployment (docker compose up), icons can be referenced with the following URL conventions:
 
 | Icon | Link | Comments |
 | :---- | :---- | :---- |
