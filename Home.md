@@ -2,6 +2,10 @@ The documentation covered on this page outlines the process for deploying a cont
 
 **Note**: _The documentation below is only applicable for v2.0.0 and later._
 
+## AI Disclaimer
+
+This project uses AI-assisted development. Code contributions generated or modified with the help of AI tools are reviewed by maintainers before release.
+
 ## Tags
 
 | Name | Tag |
