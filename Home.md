@@ -25,7 +25,7 @@ The following architectures are supported by this image. Docker will automatical
 
 ## Icon Files
 
-The image is configured to reference remote icons file by default. Users who prefer to host the assets locally should consider one of the following options (not covered in detail in this documentation):
+The image is configured to reference remote icon files by default. Users who prefer to host the assets locally should consider one of the following options (not covered in this documentation):
 
 * rsync
 * Cloning the repository to a local folder
