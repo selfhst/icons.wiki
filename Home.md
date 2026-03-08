@@ -1,17 +1,28 @@
+# Introduction
+
 The documentation covered on this page outlines the process for deploying a container to reference and colorize [selfh.st/icons](https://selfh.st/icons) via HEX color codes. 
 
 **Note**: _The documentation below assumes users are deploying the latest container version._
 
+
 ## AI Disclaimer
 
 This project leverages AI to assist with development. Code contributions generated or modified with the help of AI tools are reviewed and tested by maintainers before release.
+
+## Release Notifications
+
+Due to CDN availability constraints with jsDelivr, GitHub releases are not used when publishing updates to this container/repository.
+
+If you'd like to be notified of new releases, sign up for e-mail notifications (no spam) using the form below:
+
+* [E-mail](https://selfh.st/icons-releases/) (Release notes only, no spam)
 
 ## Tags
 
 | Name | Tag |
 | :---- | :---- | 
 | Latest | `latest` |
-| Release | `3.2.0`, `3.2`, `3` |
+| Release | `4.0.0`, `4.0`, `4` |
 
 ## Supported Architectures
 
@@ -25,17 +36,17 @@ The following architectures are supported by this image. Docker will automatical
 
 ## Icon Files
 
-The image is configured to reference remote icon files by default. Users who prefer to host the assets locally should consider one of the following options (not covered in this documentation):
+This image is configured to reference remote icon files by default. For local asset hosting, consider obtaining the assets using one of the following options:
 
 * rsync
 * Cloning the repository to a local folder
 * External tools like [git-sync](https://github.com/AkashRajpurohit/git-sync)
 
-When hosted locally, users will need to un-comment the volume mount(s) in the detailed docker-compose template below to grant the container access to the icon files.
+# Deployment
 
-## docker-compose
+## Docker
 
-By default, no environment variables or volume mounts are required to deploy the container:
+By default, no environment variables or volume mounts are required to deploy the container. Once deployed, follow the URL conventions under [Building Links](https://github.com/selfhst/icons/wiki#building-links) to begin referencing icons.
 
 ```yaml
 services:
@@ -47,75 +58,146 @@ services:
       - 4050:4050
 ```
 
-Additional customization can be achieved through several optional variables and volume mounts:
+## Customization
 
-```yaml
-services:
-  selfhst-icons:
-    image: ghcr.io/selfhst/icons:latest
-    container_name: selfhst-icons
-    restart: unless-stopped
-    ports:
-      - 4050:4050
-    environment:
+The following optional variables and volume mounts enable additional customization, including serving icons from local files.
 
-      # Specify a different internal port for communication with the application
-      PORT: 4050
+### Environment Variables
 
-      # Specify a primary custom icon color to easily apply or update icons in bulk
-      # Note: See the 'Building Links' section below for how to reference the primary color in URLs
-      PRIMARY_COLOR: 0f60d9
-
-      # Set to 'local' to use local icon files (requires volume mount)
-      ICON_SOURCE: remote
-
-      # Specify a remote URL to serve icons from somewhere other than this repository
-      # Note: The URL must serve paths for /svg and the STANDARD_ICON_FORMAT below from its root
-      REMOTE_URL: https://cdn.jsdelivr.net/gh/selfhst/icons@main
-
-      # Specify an icon format to use when a custom color is not specified
-      # By default, this is set to 'webp' as not all icons have SVG versions
-      STANDARD_ICON_FORMAT: webp
-
-    # Volumes are only required if ICON_SOURCE is set to 'local'
-    volumes:
-      - /local/path/to/svg:/app/icons/svg:ro  # Always required if ICON_SOURCE is 'local'
-      - /local/path/to/png:/app/icons/png:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'png'
-      - /local/path/to/webp:/app/icons/webp:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'webp'
-      - /local/path/to/avif:/app/icons/avif:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'avif'
-      - /local/path/to/ico:/app/icons/ico:ro  # Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'ico'
-      - /local/path/to/custom:/app/icons/custom:ro  # Optional mount for custom local icons
-```
-
-## Environment Variables
-
-| Variable | Default |Description |
-| :---- | :----: |:---- |
+| Variable | Default | Description |
+| :---- | :----: | :---- |
 | `PORT` | `4050` | Internal port for communicating with the container |
-| `PRIMARY COLOR` | `none` | HEX color code variable for easily applying a single color in bulk from the `/primary` path |
-| `ICON_SOURCE` | `remote` | Set `local` to leverage local icon files (requires volume mounts) |
-| `REMOTE_URL` | `https://cdn.jsdelivr.net/gh/selfhst/icons@main` | Remote URL for icons when not using local files |
-| `STANDARD_ICON_FORMAT` | `webp` | Default format when a color code is not specified (`svg`, `png`, `webp`, `avif`, `ico`) |
+| `PRIMARY_COLOR` | `none` | HEX color variable for applying and updating a single color across icons|
+| `ICON_SOURCE` | `remote` | <ul><li>`remote`: Serve icons from a remote source (defaults to this repo, override with `REMOTE_URL`)</li><li>`local`: Serve icons from local files with mounted volumes</li><li>`hybrid`: Serve icons from local files when available, fall back to remote when not</li></ul> |
+| `REMOTE_URL` | `https://cdn.jsdelivr.net/gh/selfhst/icons@main` | Remote URL for icons when `remote` or `hybrid` source is selected |
+| `LOG_LEVEL` | `info` | <ul><li>`error`: 404s, path traversals, invalid extensions, read failures</li><li>`info`: All errors, plus non-cache fetches and custom icons</li><li>`debug`: All of the above, plus cache hits</li></ul> |
+| `CACHE_TTL` | `3600` | How long icons are cached in seconds |
+| `CACHE_SIZE` | `500` | Maximum number of icons stored in cache |
+| `REMOTE_TIMEOUT` | `10` | Seconds to wait for a remote request before timing out |
+| `CORS_ALLOWED_ORIGINS` | `*` | Allowed origin(s) for cross-origin requests (must include `http://` or `https://`) |
+
+### Docker (Extended)
+
+```yaml
+services:
+
+  selfhst-icons:
+    image: ghcr.io/selfhst/icons:latest
+    container_name: selfhst-icons
+    restart: unless-stopped
+    ports:
+      - 4050:4050
+      
+    environment:
+      PORT: 4050
+      PRIMARY_COLOR: 0f60d9
+      ICON_SOURCE: remote
+      REMOTE_URL: https://cdn.jsdelivr.net/gh/selfhst/icons@main
+      LOG_LEVEL: info
+      CACHE_TTL: 3600
+      CACHE_SIZE: 500
+      REMOTE_TIMEOUT: 10
+      CORS_ALLOWED_ORIGINS: "*"
+     
+    # Only necessary if ICON_SOURCE is set to 'local' or 'hybrid', or if mounting custom icons alongside a 'remote' deployment
+    volumes:
+      - /local/path/to/svg:/app/icons/svg:ro  # Required for local/hybrid custom colors, optional if not using custom colors
+      - /local/path/to/png:/app/icons/png:ro  # Optional
+      - /local/path/to/webp:/app/icons/webp:ro  # Optional
+      - /local/path/to/avif:/app/icons/avif:ro  # Optional
+      - /local/path/to/ico:/app/icons/ico:ro  # Optional
+      - /local/path/to/custom:/app/icons/custom:ro  # Optional, can be used with local or remote deployments
+      
+    healthcheck:
+      test: ["CMD", "/server", "-healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+```
 
 ## Reverse Proxy
 
-While out of the scope of this guide, many applications will require users to leverage HTTPS when linking to icons served from the container.
-
-The process to proxy the container and icons is straightforward. A sample Caddyfile configuration has been provided for reference.
+While out of scope for this wiki, many deployments will require HTTPS. A sample Caddyfile has been provided as a reference for proxying the container.
 
 ```
 icons.selfh.st {
-    reverse_proxy selfhst-icons:4050  
+    reverse_proxy selfhst-icons:4050
 }
 ```
 
 ## Building Links
 
-After deployment (docker compose up), icons can be referenced with the following URL conventions:
+After deployment, icons can be referenced with the following URL conventions:
 
-| Icon | Link | Result |
-| :---- | :---- | :---- |
-| Standard | `https://example.com/bookstack` | Serves a standard icon without a custom color |
-| Primary Color | `https://example.com/bookstack/primary` | Applies the custom color specified by the `PRIMARY_COLOR` variable |
-| Custom Color | `https://example.com/bookstack/8803fc` | Applies a custom color via HEX color code |
-| Custom Icon | `https://example.com/custom/bookstack.png` | Serves an icon from a user's custom collection |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Icon</th>
+      <th align="left">Valid URLs</th>
+      <th align="left">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="3">Custom Colors</td>
+      <td><code>https://example.com/plex/0f60d9</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex?color=0f60d9</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.svg?color=0f60d9</code></td>
+      <td>Use this if your application requires icon extensions in the URL</td>
+    </tr>
+    <tr>
+      <td rowspan="3">Primary Color</td>
+      <td><code>https://example.com/plex/primary</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex?color=primary</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.svg?color=primary</code></td>
+      <td>Use this if your application requires icon extensions in the URL</td>
+    </tr>
+    <tr>
+      <td rowspan="7">Standard Icons</td>
+      <td><code>https://example.com/plex</code></td>
+      <td>No extension, defaults to WebP</td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.svg</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.png</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.webp</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.avif</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.ico</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>https://example.com/plex.gif</code></td>
+      <td>Unsupported extension, will fall back to WebP</td>
+    </tr>
+    <tr>
+      <td>Custom Icon</td>
+      <td><code>https://example.com/custom/plex.png</code></td>
+      <td>Custom icons require a volume mount, must contain an extension in the URL, cannot be colorized, and are not limited to the extensions above</td>
+    </tr>
+  </tbody>
+</table>
