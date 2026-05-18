@@ -22,7 +22,7 @@ If you'd like to be notified of new releases, sign up for e-mail notifications (
 | Name | Tag |
 | :---- | :---- | 
 | Latest | `latest` |
-| Release | `4.0.2`, `4.0`, `4` |
+| Release | `4.0.3`, `4.0`, `4` |
 
 ## Supported Architectures
 
