@@ -9,14 +9,6 @@ The documentation covered on this page outlines the process for deploying a cont
 
 This project leverages AI to assist with development. Code contributions generated or modified with the help of AI tools are reviewed and tested by maintainers before release.
 
-## Release Notifications
-
-Due to CDN availability constraints with jsDelivr, GitHub releases are not used when publishing updates to this container/repository.
-
-If you'd like to be notified of new releases, sign up for e-mail notifications (no spam) using the form below:
-
-* [E-mail](https://selfh.st/icons-releases/) (Release notes only, no spam)
-
 ## Tags
 
 | Name | Tag |
